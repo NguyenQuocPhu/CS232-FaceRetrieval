@@ -1,6 +1,6 @@
-# Phương pháp 2 – Deep embedding · `<Tên thành viên 2>`
+# Phương pháp 2 – Deep embedding · Lê Quang Trung
 
-Folder này do **thành viên 2** phụ trách (xem `.github/CODEOWNERS`).
+Folder này do **Lê Quang Trung** (@lqtrng) phụ trách (xem `.github/CODEOWNERS`).
 
 Hiện tại `method.py` là **bản tạm** dùng SFace (OpenCV Zoo, Apache-2.0, 128-d, cosine) để pipeline chạy được — Hit@5 = 10/10. Bạn có thể giữ hoặc thay bằng mô hình khác (ArcFace/insightface, FaceNet, CLIP, SigLIP2…).
 

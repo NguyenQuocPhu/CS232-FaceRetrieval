@@ -4,7 +4,7 @@
 | Folder | Người phụ trách | Ghi chú |
 |---|---|---|
 | `methods/phu_color_hist/` | Nguyễn Quốc Phú | Phương pháp 1 |
-| `methods/partner_embedding/` | Thành viên 2 | Phương pháp 2 |
+| `methods/partner_embedding/` | Lê Quang Trung | Phương pháp 2 |
 | `src/faceret/`, `scripts/`, `demo.py` | Cả nhóm | Pipeline chung — đổi thì báo người kia |
 | `data/ground_truth.json` | **Không ai sửa** | Đã chốt trước khi đánh giá |
 | `results/` | Sinh tự động | Chạy `python scripts/run_eval.py`, không sửa tay |
@@ -15,7 +15,7 @@
    ```powershell
    git switch main
    git pull
-   git switch -c phu/ten-viec          # hoặc <ten-ban>/ten-viec
+   git switch -c phu/ten-viec          # hoặc trung/ten-viec
    ```
 3. Chỉ sửa trong folder của mình. Commit, push, mở Pull Request vào `main`; người kia review rồi merge.
    ```powershell

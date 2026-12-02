@@ -2,7 +2,7 @@
 
 ## Folder bị ảnh hưởng
 - [ ] `methods/phu_color_hist/` (Phú)
-- [ ] `methods/partner_embedding/` (thành viên 2)
+- [ ] `methods/partner_embedding/` (Trung)
 - [ ] Phần chung (`src/`, `scripts/`, `demo.py`) — đã báo người kia
 
 ## Kiểm tra

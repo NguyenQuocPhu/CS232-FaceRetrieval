@@ -8,7 +8,7 @@ So sánh hai cách biểu diễn ảnh: **color histogram** (đặc trưng cổ 
 | Thành viên | MSSV | Phụ trách |
 |---|---|---|
 | Nguyễn Quốc Phú | `<MSSV>` | Phương pháp 1 – Color histogram (`methods/phu_color_hist/`) |
-| `<Tên thành viên 2>` | `<MSSV>` | Phương pháp 2 – Deep embedding (`methods/partner_embedding/`) |
+| Lê Quang Trung (@lqtrng) | `<MSSV>` | Phương pháp 2 – Deep embedding (`methods/partner_embedding/`) |
 
 Hạn nộp: 23:59 thứ Bảy 05/12/2026. Mỗi người làm trong folder của mình — quy trình nhóm: [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -48,9 +48,9 @@ query vector ──► so độ tương đồng với 50 vector ──► sắp 
 - **Lưới 2×2**: tính histogram cho 4 ô (trên-trái, trên-phải, …) rồi nối lại → giữ một chút thông tin vị trí (tóc ở trên, da ở giữa, miệng/râu ở dưới). Vector 4 × 128 = 512 chiều, mỗi ô chuẩn hoá L1.
 - Độ tương đồng: **histogram intersection** Σ min(q, x).
 
-### Phương pháp 2 – Deep face embedding (thành viên 2) · [`methods/partner_embedding/`](methods/partner_embedding/)
+### Phương pháp 2 – Deep face embedding (Lê Quang Trung) · [`methods/partner_embedding/`](methods/partner_embedding/)
 - Bản hiện tại (placeholder để pipeline chạy hết): **SFace** (OpenCV Zoo, Apache-2.0) — CNN huấn luyện với hàm mất mát dạng ArcFace trên dữ liệu nhận diện mặt, ra vector 128 chiều; so bằng **cosine similarity**.
-- Thành viên 2 có thể thay bằng ArcFace/FaceNet/CLIP/SigLIP2… chỉ cần sửa trong folder của mình, giữ `name`, `embed()`, `similarity()` và export class tên `Method` (xem README trong folder).
+- Trung có thể thay bằng ArcFace/FaceNet/CLIP/SigLIP2… chỉ cần sửa trong folder của mình, giữ `name`, `embed()`, `similarity()` và export class tên `Method` (xem README trong folder).
 
 ## 5. Kết quả (Hit@5)
 
@@ -123,7 +123,7 @@ src/faceret/      PHẦN CHUNG: face.py (dò mặt YuNet + căn chỉnh 112×112
 methods/
   __init__.py             registry: gom `Method` của từng thành viên
   phu_color_hist/         ★ Phú — Phương pháp 1 (method.py, ablation.py, README.md)
-  partner_embedding/      ★ Thành viên 2 — Phương pháp 2 (method.py, README.md)
+  partner_embedding/      ★ Trung — Phương pháp 2 (method.py, README.md)
 scripts/  prepare_dataset.py, download_models.py, run_eval.py, make_zip.py
 data/     search/ (50 ảnh), queries/ (10 ảnh), sources.csv, ground_truth.json
 results/  results_table.md, top5_<method>.csv, grid_<method>.jpg, ablation_color.txt
