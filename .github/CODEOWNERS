@@ -1,11 +1,10 @@
 # Ai chịu trách nhiệm phần nào. GitHub tự yêu cầu người này review PR đụng vào folder đó.
-# Thay <partner-github-username> bằng username GitHub của thành viên 2 rồi bỏ dấu # ở dòng partner.
 
 # Phần dùng chung (dữ liệu, ground truth, pipeline, đánh giá, demo): cả nhóm
-*                               @NguyenQuocPhu
+*                               @NguyenQuocPhu @lqtrng
 
 # Phương pháp 1 – Phú
 /methods/phu_color_hist/        @NguyenQuocPhu
 
 # Phương pháp 2 – thành viên 2
-# /methods/partner_embedding/   @<partner-github-username>
+/methods/partner_embedding/     @lqtrng
