@@ -7,10 +7,10 @@ So sánh hai cách biểu diễn ảnh: **color histogram** (đặc trưng cổ 
 
 | Thành viên | MSSV | Phụ trách |
 |---|---|---|
-| Nguyễn Quốc Phú | `<MSSV>` | Phương pháp 1 – Color histogram (`src/faceret/methods/color_hist.py`) |
-| `<Tên thành viên 2>` | `<MSSV>` | Phương pháp 2 – Deep embedding (`src/faceret/methods/sface.py`) |
+| Nguyễn Quốc Phú | `<MSSV>` | Phương pháp 1 – Color histogram (`methods/phu_color_hist/`) |
+| `<Tên thành viên 2>` | `<MSSV>` | Phương pháp 2 – Deep embedding (`methods/partner_embedding/`) |
 
-Hạn nộp: 23:59 thứ Bảy 05/12/2026.
+Hạn nộp: 23:59 thứ Bảy 05/12/2026. Mỗi người làm trong folder của mình — quy trình nhóm: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
@@ -43,14 +43,14 @@ query vector ──► so độ tương đồng với 50 vector ──► sắp 
 - **Cùng một bước tiền xử lý** cho cả hai phương pháp (dò mặt bằng YuNet, căn chỉnh theo mắt/mũi/miệng về 112×112) → so sánh công bằng, khác biệt chỉ nằm ở **cách biểu diễn**.
 - Interface chung (`src/faceret/retrieval.py`): mỗi phương pháp chỉ cần `embed(face) -> vector` và `similarity(q, X) -> điểm`. Index, search, đánh giá dùng chung.
 
-### Phương pháp 1 – Color histogram (Nguyễn Quốc Phú)
+### Phương pháp 1 – Color histogram (Nguyễn Quốc Phú) · [`methods/phu_color_hist/`](methods/phu_color_hist/)
 - Chuyển mặt đã căn chỉnh sang **HSV**, histogram 2 chiều **H×S = 16×8 bin**, bỏ kênh V (độ sáng) để bớt nhạy với ánh sáng.
 - **Lưới 2×2**: tính histogram cho 4 ô (trên-trái, trên-phải, …) rồi nối lại → giữ một chút thông tin vị trí (tóc ở trên, da ở giữa, miệng/râu ở dưới). Vector 4 × 128 = 512 chiều, mỗi ô chuẩn hoá L1.
 - Độ tương đồng: **histogram intersection** Σ min(q, x).
 
-### Phương pháp 2 – Deep face embedding (thành viên 2)
+### Phương pháp 2 – Deep face embedding (thành viên 2) · [`methods/partner_embedding/`](methods/partner_embedding/)
 - Bản hiện tại (placeholder để pipeline chạy hết): **SFace** (OpenCV Zoo, Apache-2.0) — CNN huấn luyện với hàm mất mát dạng ArcFace trên dữ liệu nhận diện mặt, ra vector 128 chiều; so bằng **cosine similarity**.
-- Thành viên 2 có thể thay bằng ArcFace/FaceNet/CLIP/SigLIP2… chỉ cần giữ `name`, `embed()`, `similarity()` và đăng ký trong `src/faceret/methods/__init__.py`.
+- Thành viên 2 có thể thay bằng ArcFace/FaceNet/CLIP/SigLIP2… chỉ cần sửa trong folder của mình, giữ `name`, `embed()`, `similarity()` và export class tên `Method` (xem README trong folder).
 
 ## 5. Kết quả (Hit@5)
 
@@ -79,7 +79,7 @@ Hit@5 = số query (trên 10) có **ít nhất 1** ảnh đúng trong top-5. B�
 ### Nhận xét một trường hợp thất bại – Q06 (Serena Williams), color histogram 0/5
 Ảnh query chụp ngoài sân tennis, ánh sáng ấm làm khuôn mặt ngả hồng/cam. Color histogram chỉ mô tả **phân bố màu**, không mô tả **hình dạng** mắt, mũi, miệng, nên nó trả về những khuôn mặt **có tông màu ấm tương tự** của người khác (Koizumi chụp trước nền gỗ nâu, Hugo Chavez, Gloria Arroyo) thay vì Serena ở các ảnh có ánh sáng khác. Nói cách khác: màu sắc phụ thuộc ánh sáng và môi trường nhiều hơn là phụ thuộc danh tính. SFace thì 5/5 vì nó học các đặc trưng hình học của khuôn mặt bất biến với ánh sáng. Đáng chú ý: khi truy vấn bằng ảnh Venus (P07_02) SFace xếp một ảnh của Serena ở hạng 5 — chị em ruột giống nhau là giới hạn ngay cả với deep embedding.
 
-### Ablation cho color histogram (`scripts/ablation_color.py`, `results/ablation_color.txt`)
+### Ablation cho color histogram (`methods/phu_color_hist/ablation.py`, `results/ablation_color.txt`)
 Cấu hình mặc định được **chốt trước**; bảng này chỉ để giải thích các lựa chọn, không dùng để chọn cấu hình theo 10 query (sẽ bị overfit).
 
 | Biến thể | Hit@5 | P@5 |
@@ -104,7 +104,7 @@ py -3.11 -m venv .venv
 pip install -r requirements.txt
 python scripts/download_models.py          # YuNet + SFace từ OpenCV Zoo (~39 MB)
 python scripts/run_eval.py                 # chạy cả 2 phương pháp, ghi results/
-python scripts/ablation_color.py           # (tuỳ chọn) ablation color histogram
+python methods/phu_color_hist/ablation.py  # (tuỳ chọn) ablation color histogram
 python demo.py                             # giao diện web: http://127.0.0.1:7860
 python demo.py --cli duong/dan/anh.jpg     # truy vấn bằng dòng lệnh
 python scripts/make_zip.py                 # tạo dist/CS232_FaceRetrieval.zip để nộp
@@ -116,12 +116,15 @@ Dữ liệu (`data/`) đã có sẵn trong bài nộp. Để tạo lại từ đ
 
 ```
 README.md, requirements.txt, demo.py
-src/faceret/
-  face.py           dò mặt (YuNet) + căn chỉnh 112×112, dùng chung
-  retrieval.py      interface chung: build_index / search (loại ảnh query)
-  methods/color_hist.py   Phương pháp 1
-  methods/sface.py        Phương pháp 2
-scripts/  prepare_dataset.py, download_models.py, run_eval.py, ablation_color.py, make_zip.py
+CONTRIBUTING.md   quy trình làm việc nhóm (ai sửa folder nào, nhánh, PR)
+.github/          CODEOWNERS (người phụ trách từng folder), mẫu Pull Request
+src/faceret/      PHẦN CHUNG: face.py (dò mặt YuNet + căn chỉnh 112×112),
+                  retrieval.py (build_index / search, loại ảnh query), paths.py
+methods/
+  __init__.py             registry: gom `Method` của từng thành viên
+  phu_color_hist/         ★ Phú — Phương pháp 1 (method.py, ablation.py, README.md)
+  partner_embedding/      ★ Thành viên 2 — Phương pháp 2 (method.py, README.md)
+scripts/  prepare_dataset.py, download_models.py, run_eval.py, make_zip.py
 data/     search/ (50 ảnh), queries/ (10 ảnh), sources.csv, ground_truth.json
 results/  results_table.md, top5_<method>.csv, grid_<method>.jpg, ablation_color.txt
 ```
