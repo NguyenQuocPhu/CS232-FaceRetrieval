@@ -74,7 +74,7 @@ Hit@5 = số query (trên 10) có **ít nhất 1** ảnh đúng trong top-5. B�
 | Color histogram (HSV 16×8, lưới 2×2, intersection) | **7/10** | 0.16 |
 | SFace deep face embedding (128-d, cosine) | **10/10** | 1.00 |
 
-(Đoán ngẫu nhiên: Precision@5 kỳ vọng = 5/50 = 0.10, Hit@5 kỳ vọng ≈ 4.7/10.)
+(Đoán ngẫu nhiên: Precision@5 kỳ vọng = 5/50 = 0.10, Hit@5 kỳ vọng = 10 × (1 − C(45,5)/C(50,5)) ≈ 4.2/10.)
 
 ### Nhận xét một trường hợp thất bại – Q06 (Serena Williams), color histogram 0/5
 Ảnh query chụp ngoài sân tennis, ánh sáng ấm làm khuôn mặt ngả hồng/cam. Color histogram chỉ mô tả **phân bố màu**, không mô tả **hình dạng** mắt, mũi, miệng, nên nó trả về những khuôn mặt **có tông màu ấm tương tự** của người khác (Koizumi chụp trước nền gỗ nâu, Hugo Chavez, Gloria Arroyo) thay vì Serena ở các ảnh có ánh sáng khác. Nói cách khác: màu sắc phụ thuộc ánh sáng và môi trường nhiều hơn là phụ thuộc danh tính. SFace thì 5/5 vì nó học các đặc trưng hình học của khuôn mặt bất biến với ánh sáng. Đáng chú ý: khi truy vấn bằng ảnh Venus (P07_02) SFace xếp một ảnh của Serena ở hạng 5 — chị em ruột giống nhau là giới hạn ngay cả với deep embedding.
