@@ -12,9 +12,10 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 from faceret.face import imread  # noqa: E402
-from faceret.methods import METHODS, get_method  # noqa: E402
+from methods import METHODS, get_method  # noqa: E402
 from faceret.paths import GROUND_TRUTH, QUERY_DIR, RESULTS, SEARCH_DIR  # noqa: E402
 from faceret.retrieval import build_index, search_image  # noqa: E402
 

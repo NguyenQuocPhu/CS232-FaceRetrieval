@@ -4,7 +4,8 @@ import sys
 import urllib.request
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 from faceret.paths import MODELS, SFACE, YUNET  # noqa: E402
 
 BASE = "https://github.com/opencv/opencv_zoo/raw/main/models/"

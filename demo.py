@@ -7,12 +7,12 @@ import argparse
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parent / "src")]
 sys.stdout.reconfigure(encoding="utf-8")  # Vietnamese messages on Windows console
 import cv2  # noqa: E402
 
 from faceret.face import detect_main_face, imread, load_face  # noqa: E402
-from faceret.methods import METHODS, get_method  # noqa: E402
+from methods import METHODS, get_method  # noqa: E402
 from faceret.paths import SEARCH_DIR  # noqa: E402
 from faceret.retrieval import build_index, search  # noqa: E402
 

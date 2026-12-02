@@ -15,7 +15,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 from faceret.face import detect_main_face, imread  # noqa: E402
 from faceret.paths import DATA, GROUND_TRUTH, QUERY_DIR, SEARCH_DIR, SOURCES_CSV  # noqa: E402
 

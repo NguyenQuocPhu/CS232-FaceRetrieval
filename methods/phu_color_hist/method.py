@@ -1,6 +1,6 @@
 """Method 1 (Nguyễn Quốc Phú): HSV color histogram of the aligned face.
 
-Design choices (each can be changed for the ablation in scripts/ablation_color.py):
+Design choices (each can be changed for the ablation in methods/phu_color_hist/ablation.py):
 - Input: the aligned 112x112 face crop (shared with method 2), so the
   background / clothes do not dominate the histogram.
 - Color space HSV instead of RGB: Hue and Saturation describe skin/hair color
