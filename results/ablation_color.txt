@@ -1,0 +1,10 @@
+variant                                            Hit@5  P@5
+DEFAULT: face, HSV 16x8, grid 2, intersection       7/10  0.16
+whole image instead of face crop                    6/10  0.16
+RGB 8x8x8 instead of HSV                            8/10  0.22
+HSV + V channel (16x8x4)                            8/10  0.22
+no spatial grid (grid 1)                            4/10  0.10
+grid 3                                              8/10  0.18
+chi-square distance                                 7/10  0.16
+Bhattacharyya                                       7/10  0.16
+(random guessing: expected P@5 = 5/50 = 0.10)
