@@ -6,7 +6,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-INCLUDE = ["README.md", "requirements.txt", "demo.py", "src", "methods", "scripts", "data", "results"]
+INCLUDE = ["README.md", "requirements.txt", "demo.py", "CONTRIBUTING.md", "src", "methods", "scripts", "tests", "data", "results"]
 out = ROOT / "dist" / "CS232_FaceRetrieval.zip"
 out.parent.mkdir(exist_ok=True)
 

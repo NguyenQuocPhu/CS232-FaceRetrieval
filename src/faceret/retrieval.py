@@ -1,14 +1,8 @@
-"""Common interface shared by every method.
+"""Method-agnostic index / search code.
 
-A method is a class with:
-    name: str                         short id used in file names
-    describe() -> str                 one-line description for reports
-    embed(face_bgr_112) -> np.ndarray feature vector of one aligned face
-    similarity(q, X) -> np.ndarray    scores of query vector q vs matrix X
-                                      (higher = more similar)
-
-Index / search / evaluation code below is method-agnostic, so both team
-members' methods are run on exactly the same images, queries and metric.
+Every method is a subclass of faceret.base.RetrievalMethod (name, describe,
+embed, similarity). Index, search and evaluation below are shared, so both
+team members' methods run on exactly the same images, queries and metric.
 """
 from dataclasses import dataclass
 from pathlib import Path
@@ -28,7 +22,7 @@ class Index:
 
 def build_index(method, folder: Path = SEARCH_DIR) -> Index:
     paths = list_images(folder)
-    feats = np.stack([method.embed(load_face(p)) for p in paths])
+    feats = method.embed_many([load_face(p) for p in paths])
     return Index([p.stem for p in paths], paths, feats)
 
 

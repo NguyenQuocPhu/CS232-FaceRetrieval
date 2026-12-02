@@ -1,7 +1,7 @@
 """Demo: query the 50-image search set with any face image.
 
   Web UI : python demo.py                      (opens http://127.0.0.1:7860)
-  CLI    : python demo.py --cli path/to/img.jpg [--method color_hist|sface|all]
+  CLI    : python demo.py --cli path/to/img.jpg [--method color_histogram|sface|all]
 """
 import argparse
 import sys
@@ -62,7 +62,7 @@ def ui():
         with gr.Row():
             with gr.Column():
                 inp = gr.Image(type="filepath", label="Ảnh truy vấn")
-                meth = gr.Radio(list(METHODS), value="color_hist", label="Phương pháp")
+                meth = gr.Radio(list(METHODS), value="color_histogram", label="Phương pháp")
                 btn = gr.Button("Tìm kiếm", variant="primary")
                 face = gr.Image(label="Khuôn mặt đã căn chỉnh (input của cả 2 phương pháp)", height=160)
                 note = gr.Markdown()

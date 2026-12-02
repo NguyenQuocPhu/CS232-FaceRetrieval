@@ -4,15 +4,15 @@ Folder này do **Phú** phụ trách (xem `.github/CODEOWNERS`).
 
 | File | Nội dung |
 |---|---|
-| `method.py` | class `ColorHistogram` — HSV H×S 16×8 bin, lưới 2×2, histogram intersection |
+| `method.py` | class `ColorHistogram(RetrievalMethod)` — HSV H×S 16×8 bin, lưới 2×2, histogram intersection |
 | `ablation.py` | so sánh các biến thể (vùng mặt/cả ảnh, HSV/RGB, có/không lưới, metric) |
 | `__init__.py` | export class dưới tên `Method` cho registry chung |
 
 Chạy riêng phần của mình:
 
 ```powershell
-python scripts/run_eval.py --methods color_hist
-python methods/phu_color_hist/ablation.py
+python scripts/run_eval.py --methods color_histogram
+python methods/color_histogram/ablation.py
 ```
 
 ## Các lựa chọn kỹ thuật cần trình bày được khi vấn đáp

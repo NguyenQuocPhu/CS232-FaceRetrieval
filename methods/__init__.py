@@ -1,14 +1,21 @@
-"""Registry of retrieval methods, one sub-folder per team member.
+"""Registry of retrieval methods: one sub-folder per method (= per team member).
 
-Each member folder exports a class `Method` (in method.py) with:
-    name: str, describe(), embed(face_bgr_112) -> vector, similarity(q, X) -> scores
-Adding/replacing a method only touches that member's own folder.
+    color_histogram/  Method 1 - Nguyễn Quốc Phú
+    deep_embedding/   Method 2 - Lê Quang Trung
+
+Each folder exports a subclass of faceret.base.RetrievalMethod named `Method`.
+Replacing a method only touches that folder; this file does not change.
 """
-from .partner_embedding import Method as PartnerMethod
-from .phu_color_hist import Method as PhuMethod
+from faceret.base import RetrievalMethod
 
-METHODS = {cls.name: cls for cls in (PhuMethod, PartnerMethod)}
+from .color_histogram import Method as ColorHistogramMethod
+from .deep_embedding import Method as DeepEmbeddingMethod
+
+METHODS = {cls.name: cls for cls in (ColorHistogramMethod, DeepEmbeddingMethod)}
+
+for _cls in METHODS.values():
+    assert issubclass(_cls, RetrievalMethod), f"{_cls} must inherit RetrievalMethod"
 
 
-def get_method(name: str, **kwargs):
+def get_method(name: str, **kwargs) -> RetrievalMethod:
     return METHODS[name](**kwargs)

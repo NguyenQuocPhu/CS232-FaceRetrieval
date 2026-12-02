@@ -15,7 +15,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 from faceret.face import imread, load_face  # noqa: E402
-from methods.phu_color_hist.method import ColorHistogram  # noqa: E402
+from methods.color_histogram.method import ColorHistogram  # noqa: E402
 from faceret.paths import GROUND_TRUTH, QUERY_DIR, SEARCH_DIR, list_images  # noqa: E402
 
 gt = json.loads(GROUND_TRUTH.read_text(encoding="utf-8"))

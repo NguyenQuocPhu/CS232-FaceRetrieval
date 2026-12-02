@@ -1,6 +1,6 @@
 """Method 1 (Nguyễn Quốc Phú): HSV color histogram of the aligned face.
 
-Design choices (each can be changed for the ablation in methods/phu_color_hist/ablation.py):
+Design choices (each can be changed for the ablation in methods/color_histogram/ablation.py):
 - Input: the aligned 112x112 face crop (shared with method 2), so the
   background / clothes do not dominate the histogram.
 - Color space HSV instead of RGB: Hue and Saturation describe skin/hair color
@@ -17,9 +17,11 @@ Design choices (each can be changed for the ablation in methods/phu_color_hist/a
 import cv2
 import numpy as np
 
+from faceret.base import RetrievalMethod
 
-class ColorHistogram:
-    name = "color_hist"
+
+class ColorHistogram(RetrievalMethod):
+    name = "color_histogram"
 
     def __init__(self, h_bins=16, s_bins=8, v_bins=1, grid=2, metric="intersection",
                  color_space="hsv"):

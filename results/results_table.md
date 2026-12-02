@@ -4,7 +4,7 @@ Criterion: same person (identity). A search image is relevant iff it shows the s
 
 Correct results are marked with **bold**; `n/5` = number of correct images in the top 5.
 
-| Query | Person | Relevant IDs | color_hist top-5 | sface top-5 |
+| Query | Person | Relevant IDs | color_histogram top-5 | sface top-5 |
 |---|---|---|---|---|
 | Q01 | George W Bush | P01_01, P01_02, P01_03, P01_04, P01_05 | P03_04, P08_04, P04_03, P05_01, P09_01 (0/5) | **P01_01**, **P01_03**, **P01_04**, **P01_05**, **P01_02** (5/5) |
 | Q02 | Colin Powell | P02_01, P02_02, P02_03, P02_04, P02_05 | P04_02, P03_01, P05_03, P03_03, P09_01 (0/5) | **P02_02**, **P02_04**, **P02_01**, **P02_03**, **P02_05** (5/5) |
