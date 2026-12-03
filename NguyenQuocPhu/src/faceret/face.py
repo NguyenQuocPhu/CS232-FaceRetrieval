@@ -61,3 +61,36 @@ def face_crop(img: np.ndarray) -> np.ndarray:
 
 def load_face(path) -> np.ndarray:
     return face_crop(imread(path))
+
+
+def detect_all_faces(img: np.ndarray):
+    """All YuNet detections as (x1, y1, x2, y2) boxes, for group photos."""
+    h, w = img.shape[:2]
+    det = _detector()
+    det.setInputSize((w, h))
+    _, faces = det.detect(img)
+    if faces is None:
+        return []
+    return [(int(f[0]), int(f[1]), int(f[0] + f[2]), int(f[1] + f[3])) for f in faces]
+
+
+def crop_box(img: np.ndarray, box, size: int = 112) -> np.ndarray:
+    """Cut box (x1, y1, x2, y2), clipped to the image, and resize to size x size."""
+    h, w = img.shape[:2]
+    x1, y1, x2, y2 = [int(v) for v in box]
+    x1, y1, x2, y2 = max(x1, 0), max(y1, 0), min(x2, w), min(y2, h)
+    return cv2.resize(img[y1:y2, x1:x2], (size, size))
+
+
+def face_box_crop(img: np.ndarray, size: int = 112) -> np.ndarray:
+    """Cut the detected face BOX (no landmark alignment) and resize to size x size.
+    Simpler than face_crop(); enough for coarse-grid histogram methods.
+    Falls back to a center crop if no face is found."""
+    face = detect_main_face(img)
+    if face is None:
+        h, w = img.shape[:2]
+        s = int(min(h, w) * 0.45)
+        cy, cx = h // 2, w // 2
+        return cv2.resize(img[cy - s // 2: cy + s // 2, cx - s // 2: cx + s // 2], (size, size))
+    x, y, bw, bh = [int(v) for v in face[:4]]
+    return crop_box(img, (x, y, x + bw, y + bh), size)

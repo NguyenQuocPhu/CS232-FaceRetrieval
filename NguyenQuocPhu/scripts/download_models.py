@@ -1,5 +1,5 @@
-"""Download YuNet (face detector) and SFace (face recognizer) from OpenCV Zoo.
-Both are Apache-2.0. Total ~39 MB."""
+"""Download YuNet (face detector) and SFace from OpenCV Zoo. SFace is used only for its
+5-landmark face alignment helper (HSV v0 baseline). Both Apache-2.0, ~39 MB."""
 import sys
 import urllib.request
 from pathlib import Path

@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .face import load_face
+from .face import imread
 from .paths import SEARCH_DIR, list_images
 
 
@@ -22,7 +22,7 @@ class Index:
 
 def build_index(method, folder: Path = SEARCH_DIR) -> Index:
     paths = list_images(folder)
-    feats = method.embed_many([load_face(p) for p in paths])
+    feats = method.embed_many([method.preprocess(imread(p)) for p in paths])
     return Index([p.stem for p in paths], paths, feats)
 
 
@@ -42,5 +42,5 @@ def search(method, index: Index, query_feat, k=5, exclude_id=None):
 
 
 def search_image(method, index: Index, image_path, k=5):
-    q = method.embed(load_face(image_path))
+    q = method.embed(method.preprocess(imread(image_path)))
     return search(method, index, q, k=k, exclude_id=Path(image_path).stem)

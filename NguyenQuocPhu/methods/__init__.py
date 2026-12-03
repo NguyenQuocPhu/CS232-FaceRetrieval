@@ -1,17 +1,17 @@
-"""Registry of retrieval methods: one sub-folder per method (= per team member).
+"""Registry of retrieval methods in this folder (Nguyễn Quốc Phú, method 1).
 
-    color_histogram/  Method 1 - Nguyễn Quốc Phú
-    deep_embedding/   Method 2 - Lê Quang Trung
+    lbp_histogram/    final method 1 (LBP histogram) + its first version (HSV histogram)
 
-Each folder exports a subclass of faceret.base.RetrievalMethod named `Method`.
-Replacing a method only touches that folder; this file does not change.
+Method 2 (deep embedding, Lê Quang Trung) lives in ../LeQuangTrung/.
+Each method is a subclass of faceret.base.RetrievalMethod.
 """
 from faceret.base import RetrievalMethod
 
-from .color_histogram import Method as ColorHistogramMethod
-from .deep_embedding import Method as DeepEmbeddingMethod
+from .lbp_histogram import BaselineV0 as HSVHistogramV0
+from .lbp_histogram import Method as LBPHistogramMethod
 
-METHODS = {cls.name: cls for cls in (ColorHistogramMethod, DeepEmbeddingMethod)}
+# Order = column order in the results tables (v0 last, for comparison)
+METHODS = {cls.name: cls for cls in (LBPHistogramMethod, HSVHistogramV0)}
 
 for _cls in METHODS.values():
     assert issubclass(_cls, RetrievalMethod), f"{_cls} must inherit RetrievalMethod"

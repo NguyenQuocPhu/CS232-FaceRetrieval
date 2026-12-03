@@ -1,0 +1,14 @@
+variant                                          Hit@5  P@5
+FINAL: box crop, gray LBP, grid 4x4, chi2        10/10  0.36
+-- grid --
+grid 1x1 (no grid)                                6/10  0.14
+grid 2x2                                          9/10  0.28
+grid 8x8                                         10/10  0.32
+grid 14x14                                        8/10  0.24
+-- similarity --
+histogram intersection                           10/10  0.38
+-- preprocessing --
+aligned face (eyes/nose/mouth) instead of box     9/10  0.32
+-- first version (v0) --
+HSV colour histogram 2x2, intersection            7/10  0.16
+(random guessing: P@5 = 0.10, Hit@5 ~ 4.2/10)
