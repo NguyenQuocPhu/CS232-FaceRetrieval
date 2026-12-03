@@ -1,7 +1,7 @@
 """Demo: query the 50-image search set with any face image.
 
   Web UI : python demo.py                      (opens http://127.0.0.1:7860)
-  CLI    : python demo.py --cli path/to/img.jpg [--method color_histogram|sface|all]
+  CLI    : python demo.py --cli path/to/img.jpg [--method lbp_histogram|sface|hsv_histogram|all]
 """
 import argparse
 import sys
@@ -11,7 +11,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve
 sys.stdout.reconfigure(encoding="utf-8")  # Vietnamese messages on Windows console
 import cv2  # noqa: E402
 
-from faceret.face import detect_main_face, imread, load_face  # noqa: E402
+from faceret.face import detect_main_face, imread  # noqa: E402
 from methods import METHODS, get_method  # noqa: E402
 from faceret.paths import SEARCH_DIR  # noqa: E402
 from faceret.retrieval import build_index, search  # noqa: E402
@@ -28,7 +28,7 @@ def get(name):
 
 def query(path, name, k=5):
     m, index = get(name)
-    q = m.embed(load_face(path))
+    q = m.embed(m.preprocess(imread(path)))
     return search(m, index, q, k=k, exclude_id=Path(path).stem)
 
 
@@ -51,7 +51,8 @@ def ui():
         img = imread(img_path)
         note = "Phát hiện được khuôn mặt." if detect_main_face(img) is not None else \
             "Không phát hiện được khuôn mặt -> dùng center crop (kết quả có thể kém)."
-        face = cv2.cvtColor(load_face(img_path), cv2.COLOR_BGR2RGB)
+        face = get(name)[0].preprocess(img)
+        face = face if face.ndim == 2 else cv2.cvtColor(face, cv2.COLOR_BGR2RGB)
         res = query(img_path, name)
         gallery = [(str(SEARCH_DIR / f"{i}.jpg"), f"{i}  ({s:.3f})") for i, s in res]
         return face, gallery, note
@@ -62,9 +63,9 @@ def ui():
         with gr.Row():
             with gr.Column():
                 inp = gr.Image(type="filepath", label="Ảnh truy vấn")
-                meth = gr.Radio(list(METHODS), value="color_histogram", label="Phương pháp")
+                meth = gr.Radio(list(METHODS), value="lbp_histogram", label="Phương pháp")
                 btn = gr.Button("Tìm kiếm", variant="primary")
-                face = gr.Image(label="Khuôn mặt đã căn chỉnh (input của cả 2 phương pháp)", height=160)
+                face = gr.Image(label="Ảnh mặt sau tiền xử lý (input của phương pháp đã chọn)", height=160)
                 note = gr.Markdown()
             gal = gr.Gallery(label="Top-5", columns=5, height=300)
         btn.click(run, [inp, meth], [face, gal, note])

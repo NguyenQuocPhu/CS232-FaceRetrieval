@@ -1,7 +1,7 @@
 """Run every method on the 10 queries, save top-5, compute Hit@5 and write
 results/results_table.md + per-method CSV + a visual grid per method.
 
-Usage:  python scripts/run_eval.py [--methods color_histogram sface]
+Usage:  python scripts/run_eval.py [--methods lbp_histogram sface hsv_histogram]
 """
 import argparse
 import csv

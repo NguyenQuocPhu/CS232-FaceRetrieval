@@ -3,7 +3,7 @@
 ## Ai sửa gì
 | Folder | Người phụ trách | Ghi chú |
 |---|---|---|
-| `methods/color_histogram/` | Nguyễn Quốc Phú | Phương pháp 1 |
+| `methods/lbp_histogram/` | Nguyễn Quốc Phú | Phương pháp 1 |
 | `methods/deep_embedding/` | Lê Quang Trung | Phương pháp 2 |
 | `src/faceret/`, `scripts/`, `demo.py` | Cả nhóm | Pipeline chung — đổi thì báo người kia |
 | `data/ground_truth.json` | **Không ai sửa** | Đã chốt trước khi đánh giá |

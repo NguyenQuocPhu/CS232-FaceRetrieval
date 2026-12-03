@@ -1,18 +1,10 @@
-"""Method 1 (Nguyễn Quốc Phú): HSV color histogram of the aligned face.
+"""Method 1, FIRST VERSION (v0): HSV colour histogram. Kept for comparison;
+the final method 1 is the LBP histogram in method.py.
 
-Design choices (each can be changed for the ablation in methods/color_histogram/ablation.py):
-- Input: the aligned 112x112 face crop (shared with method 2), so the
-  background / clothes do not dominate the histogram.
-- Color space HSV instead of RGB: Hue and Saturation describe skin/hair color
-  and are less sensitive to brightness than R,G,B. We use only H and S
-  (2D histogram, 16 x 8 bins) and drop V by default to reduce the effect of
-  lighting.
-- Spatial grid 2x2: one histogram per quadrant, concatenated. A single global
-  histogram loses all layout; a grid keeps a bit of "where" the colors are
-  (hair on top, skin in the middle, beard/mouth at the bottom).
-- Each cell histogram is L1-normalised (sums to 1), so image size doesn't matter.
-- Similarity: histogram intersection (sum of min) by default; chi-square and
-  Bhattacharyya are also available.
+v0 design: aligned 112x112 face, HSV H x S histogram (16x8 bins), 2x2 grid,
+histogram intersection (Swain & Ballard, "Color Indexing", IJCV 1991).
+Result: Hit@5 7/10. Failure: colour depends on lighting more than on identity
+(query Q06), which motivated switching to LBP (see README.md, RELATED_WORK.md).
 """
 import cv2
 import numpy as np
@@ -21,7 +13,7 @@ from faceret.base import RetrievalMethod
 
 
 class ColorHistogram(RetrievalMethod):
-    name = "color_histogram"
+    name = "hsv_histogram"
 
     def __init__(self, h_bins=16, s_bins=8, v_bins=1, grid=2, metric="intersection",
                  color_space="hsv"):

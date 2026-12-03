@@ -61,3 +61,19 @@ def face_crop(img: np.ndarray) -> np.ndarray:
 
 def load_face(path) -> np.ndarray:
     return face_crop(imread(path))
+
+
+def face_box_crop(img: np.ndarray, size: int = 112) -> np.ndarray:
+    """Cut the detected face BOX (no landmark alignment) and resize to size x size.
+    Simpler than face_crop(); enough for coarse-grid histogram methods.
+    Falls back to a center crop if no face is found."""
+    face = detect_main_face(img)
+    if face is None:
+        h, w = img.shape[:2]
+        s = int(min(h, w) * 0.45)
+        cy, cx = h // 2, w // 2
+        return cv2.resize(img[cy - s // 2: cy + s // 2, cx - s // 2: cx + s // 2], (size, size))
+    h, w = img.shape[:2]
+    x, y, bw, bh = [int(v) for v in face[:4]]
+    x0, y0, x1, y1 = max(x, 0), max(y, 0), min(x + bw, w), min(y + bh, h)
+    return cv2.resize(img[y0:y1, x0:x1], (size, size))

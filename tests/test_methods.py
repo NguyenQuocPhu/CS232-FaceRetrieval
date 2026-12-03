@@ -11,12 +11,12 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 from faceret.base import RetrievalMethod  # noqa: E402
-from faceret.face import load_face  # noqa: E402
+from faceret.face import imread  # noqa: E402
 from faceret.paths import GROUND_TRUTH, QUERY_DIR, SEARCH_DIR, list_images  # noqa: E402
 from faceret.retrieval import build_index, search  # noqa: E402
 from methods import METHODS, get_method  # noqa: E402
 
-FACES = [load_face(p) for p in list_images(SEARCH_DIR)[:6]]
+IMAGES = [imread(p) for p in list_images(SEARCH_DIR)[:6]]
 
 
 @pytest.mark.parametrize("name", list(METHODS))
@@ -24,11 +24,11 @@ def test_method_contract(name):
     m = get_method(name)
     assert isinstance(m, RetrievalMethod)
     assert m.name == name and isinstance(m.describe(), str)
-    X = m.embed_many(FACES)
-    assert X.ndim == 2 and X.shape[0] == len(FACES)
+    X = m.embed_many([m.preprocess(i) for i in IMAGES])
+    assert X.ndim == 2 and X.shape[0] == len(IMAGES)
     assert np.isfinite(X).all()
     s = m.similarity(X[0], X)
-    assert s.shape == (len(FACES),)
+    assert s.shape == (len(IMAGES),)
     assert int(np.argmax(s)) == 0, "an image must be most similar to itself"
 
 
@@ -48,3 +48,12 @@ def test_ground_truth_consistent():
         assert (QUERY_DIR / f"{q['query_id']}.jpg").exists()
         assert q["query_id"] not in search_ids
         assert set(q["relevant_ids"]) <= search_ids and q["relevant_ids"]
+
+
+def test_lbp_code_example():
+    """The worked example from the README: one pixel -> LBP code 63."""
+    from methods.lbp_histogram.method import LBPHistogram
+    patch = np.array([[96, 98, 99], [88, 95, 101], [94, 100, 104]], np.uint8)
+    assert LBPHistogram.lbp_codes(patch)[1, 1] == 63
+    # global lighting change keeps the code (the reason LBP beats colour histograms)
+    assert LBPHistogram.lbp_codes(patch + 30)[1, 1] == 63

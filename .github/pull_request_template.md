@@ -1,7 +1,7 @@
 ## Thay đổi gì
 
 ## Folder bị ảnh hưởng
-- [ ] `methods/color_histogram/` (Phú)
+- [ ] `methods/lbp_histogram/` (Phú)
 - [ ] `methods/deep_embedding/` (Trung)
 - [ ] Phần chung (`src/`, `scripts/`, `demo.py`) — đã báo người kia
 
