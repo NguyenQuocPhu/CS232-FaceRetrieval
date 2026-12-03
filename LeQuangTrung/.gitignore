@@ -1,0 +1,5 @@
+/index-data/*
+!/index-data/faces.sqlite3
+!/index-data/
+index-data/models/
+.env

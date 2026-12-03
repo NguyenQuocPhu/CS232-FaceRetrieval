@@ -1,5 +1,5 @@
 .venv/
-models/*.onnx
+*.onnx
 __pycache__/
 *.pyc
 dist/

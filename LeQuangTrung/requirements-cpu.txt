@@ -1,0 +1,10 @@
+insightface==0.7.3
+numpy==1.26.4
+opencv-python-headless==4.11.0.86
+onnxruntime==1.23.2
+huggingface-hub==1.33.0
+sqlite-vec==0.1.9
+fastapi==0.165.0
+uvicorn==0.55.0
+python-multipart==0.0.34
+Pillow==12.3.0
